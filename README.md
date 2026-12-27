@@ -1,10 +1,21 @@
 # Android Proxy Server
+*for Android 6 + 7*
 
 English | [简体中文](README.zh-CN.md)
 
 An independent, minimal, open-source, and ad-free HTTP/SOCKS5 proxy server for Android.
 
 <img src="art/app-icon.png" width="160" alt="Android Proxy Server icon">
+
+## About This Fork
+
+This fork intends to make the Android Proxy Server app compatible with Android 6 (Marshmallow) and 7 (Nougat).  
+The reason for this is that I, like some of you, have quite a lot of Android 6 devices laying around, devices that could be re-purposed as proxy servers (e. g. in connection with a VPN app).  
+As of now, Android 8 (Oreo), which was the required OS of the original app, is still way too new for me... ^^  
+So, I created this fork.  
+⚠️ **Warning:** ⚠️ This fork has not been reviewed in terms of code quality and security. Your are advised to use it cautiously, and you are using it on your own risk anyway.  
+This version of the Android Proxy Server app has no advantages over the original one except for compatibility with older systems. If possible, use the original one.  
+All changes in the code of this repository, as well as any translations from English, are AI-generated ("vibecoded"). 
 
 ## Screenshot
 
@@ -87,4 +98,5 @@ The proxy core does not depend on Android `VpnService`.
 
 ## License
 
-Copyright 2026 hect0x7. Licensed under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Copyright 2026 hect0x7. Licensed under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).  
+Any commits in this fork: Copyright 2026 ASSIsoft. Licensed under the Apache License 2.0.
