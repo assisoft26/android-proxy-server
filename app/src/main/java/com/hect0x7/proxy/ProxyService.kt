@@ -1,3 +1,11 @@
+// AI-assisted changes (Android 6.0 compatibility):
+// - Notification channels are only created on Android 8.0 (API 26) and newer.
+// - Notifications use NotificationCompat.Builder so API 23-25 devices can show
+//   the same foreground-service notification without a notification channel.
+// - Foreground shutdown uses ServiceCompat.stopForeground, which selects the
+//   API-compatible stopForeground variant at runtime.
+// The java.time types used below are provided on Android 6.0 by the core
+// library desugaring configured in the Gradle build files.
 package com.hect0x7.proxy
 
 import android.app.Notification
@@ -7,9 +15,12 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
 import android.os.SystemClock
+import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.hect0x7.proxy.core.ProxyConfig
 import com.hect0x7.proxy.core.ProxyServerController
@@ -131,7 +142,12 @@ class ProxyService : Service() {
             val stopped = synchronized(requestLock) {
                 request.startId == latestStartId && stopSelfResult(request.startId)
             }
-            if (stopped) stopForeground(STOP_FOREGROUND_REMOVE)
+            if (stopped) {
+                // AI-assisted change: ServiceCompat handles the API 24+
+                // stopForeground(int) call and the legacy boolean variant on
+                // Android 6.0 and 7.x.
+                ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+            }
             return
         }
 
@@ -181,6 +197,11 @@ class ProxyService : Service() {
     }
 
     private fun createNotificationChannel() {
+        // AI-assisted change (Android 6.0 compatibility): notification channels
+        // were introduced in Android 8.0 (API 26). On older devices the service
+        // uses the legacy notification path provided by NotificationCompat.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+
         val manager = getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(
             NotificationChannel(
@@ -205,13 +226,16 @@ class ProxyService : Service() {
             Intent(this, MainActivity::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        return Notification.Builder(this, CHANNEL_ID)
+        // AI-assisted change (Android 6.0 compatibility): NotificationCompat
+        // uses the channel id on API 26+ and falls back to a legacy notification
+        // without channels on Android 6.0 and 7.x.
+        return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_proxy)
             .setContentTitle(getString(R.string.notification_title))
             .setContentText(details)
             .setContentIntent(openApp)
             .setOngoing(true)
-            .setCategory(Notification.CATEGORY_SERVICE)
+            .setCategory(NotificationCompat.CATEGORY_SERVICE)
             .build()
     }
 
