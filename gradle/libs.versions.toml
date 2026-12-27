@@ -12,7 +12,10 @@ activity = "1.13.0"
 compose = "1.11.4"
 composeMaterial3 = "1.4.0"
 
-netty = "4.2.16.Final"
+# AI-assisted change (Android 6.0 compatibility): Netty 4.2 uses
+# java.util.concurrent.atomic.LongAdder directly, which Android only provides
+# from API 24. Netty 4.1 detects Android and uses an AtomicLong fallback.
+netty = "4.1.142.Final"
 slf4j = "2.0.18"
 
 junit = "4.13.2"

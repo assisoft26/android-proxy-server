@@ -19,6 +19,9 @@ the app's minimum Android version from Android 8.0 (API 26) to Android 6.0
   Activity to `1.11.x`; Android 4.4 would additionally require replacing the
   Compose UI entirely. That is out of scope for this migration.
 - The remaining API-level issues for API 23 are small:
+  - Netty 4.2 uses `java.util.concurrent.atomic.LongAdder` directly, which is
+    unavailable on API 23. The proxy core therefore uses Netty 4.1, which
+    detects Android and falls back to `AtomicLong`.
   - Notification channels and the channel-based `Notification.Builder`
     constructor require API 26.
   - `Service.stopForeground(int)` requires API 24.
@@ -46,22 +49,25 @@ the app's minimum Android version from Android 8.0 (API 26) to Android 6.0
 ## Planned Changes
 
 1. Record this handoff document and link it from `AGENTS.md`.
-2. Set `minSdk = "23"` and enable core library desugaring with
-   `com.android.tools:desugar_jdk_libs` in the app and proxycore modules.
+2. Use Netty 4.1 and its `NioEventLoopGroup` API so Android 6 does not need
+   `LongAdder`.
 3. Make `ProxyService` compatible with API 23:
    - Guard notification channel creation to API 26+.
    - Build the notification with `NotificationCompat.Builder`.
    - Replace `stopForeground(STOP_FOREGROUND_REMOVE)` with
      `ServiceCompat.stopForeground`.
-4. Update this document with implementation and verification status.
+4. Set `minSdk = "23"` and enable core library desugaring with
+   `com.android.tools:desugar_jdk_libs` in the app and proxycore modules.
+5. Update this document with implementation and verification status.
 
 ## Status
 
 | Step | Status |
 | --- | --- |
 | Handoff document and `AGENTS.md` link | Completed |
-| `minSdk 23` and core library desugaring | Pending |
+| Netty 4.1 compatibility | Completed |
 | `ProxyService` API 23 compatibility | Pending |
+| `minSdk 23` and core library desugaring | Pending |
 | GitHub Actions verification | Pending |
 | Manual Android 6.0 device/emulator smoke test | Not available; to be done by a device owner |
 
@@ -80,9 +86,9 @@ the app's minimum Android version from Android 8.0 (API 26) to Android 6.0
 
 ## Next Steps
 
-1. Implement `minSdk 23` and core library desugaring.
-2. Update `ProxyService.kt` for notification and foreground-service
+1. Update `ProxyService.kt` for notification and foreground-service
    compatibility.
+2. Implement `minSdk 23` and core library desugaring.
 3. Scan the diff, commit, and push each logical change.
 4. Check the GitHub Actions run for the final pushed commit and update this
    document with the result.

@@ -1,3 +1,6 @@
+// AI-assisted change (Android 6.0 compatibility): this file now targets the
+// Netty 4.1 event-loop API. Netty 4.2 references LongAdder, which is missing on
+// Android 6 (API 23), so the server must use Netty 4.1 and its Android fallback.
 package com.hect0x7.proxy.core.internal
 
 import com.hect0x7.proxy.core.ProxyConfig
@@ -7,10 +10,9 @@ import io.netty.bootstrap.ServerBootstrap
 import io.netty.channel.ChannelInitializer
 import io.netty.channel.ChannelOption
 import io.netty.channel.EventLoopGroup
-import io.netty.channel.MultiThreadIoEventLoopGroup
 import io.netty.channel.group.ChannelGroup
 import io.netty.channel.group.DefaultChannelGroup
-import io.netty.channel.nio.NioIoHandler
+import io.netty.channel.nio.NioEventLoopGroup
 import io.netty.channel.socket.SocketChannel
 import io.netty.channel.socket.nio.NioServerSocketChannel
 import io.netty.util.concurrent.GlobalEventExecutor
@@ -27,8 +29,10 @@ internal class ProxyRuntime(private val stats: StatsTracker) {
   private var workerGroup: EventLoopGroup? = null
 
   suspend fun start(config: ProxyConfig) {
-    val boss = MultiThreadIoEventLoopGroup(1, NioIoHandler.newFactory())
-    val worker = MultiThreadIoEventLoopGroup(NioIoHandler.newFactory())
+    // AI-assisted change: Netty 4.1 creates NIO event loops directly with
+    // NioEventLoopGroup instead of Netty 4.2's MultiThreadIoEventLoopGroup.
+    val boss = NioEventLoopGroup(1)
+    val worker = NioEventLoopGroup()
     bossGroup = boss
     workerGroup = worker
 
