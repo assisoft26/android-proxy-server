@@ -1,5 +1,7 @@
 [versions]
-minSdk = "26"
+# AI-assisted change (Android 6.0 compatibility): lower the minimum supported
+# Android version from Android 8.0 (API 26) to Android 6.0 (API 23).
+minSdk = "23"
 targetSdk = "36"
 compileSdk = "36"
 
@@ -17,6 +19,10 @@ composeMaterial3 = "1.4.0"
 # from API 24. Netty 4.1 detects Android and uses an AtomicLong fallback.
 netty = "4.1.142.Final"
 slf4j = "2.0.18"
+
+# AI-assisted change (Android 6.0 compatibility): runtime backports for Java
+# APIs (for example java.time and CompletableFuture) missing on Android 6.0.
+desugarJdkLibs = "2.1.5"
 
 junit = "4.13.2"
 
@@ -40,5 +46,8 @@ kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-cor
 netty-codec-http = { group = "io.netty", name = "netty-codec-http", version.ref = "netty" }
 netty-codec-socks = { group = "io.netty", name = "netty-codec-socks", version.ref = "netty" }
 slf4j-nop = { group = "org.slf4j", name = "slf4j-nop", version.ref = "slf4j" }
+
+# AI-assisted change (Android 6.0 compatibility): core library desugaring runtime.
+desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugarJdkLibs" }
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }

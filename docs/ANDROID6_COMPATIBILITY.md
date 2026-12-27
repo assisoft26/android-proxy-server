@@ -67,7 +67,7 @@ the app's minimum Android version from Android 8.0 (API 26) to Android 6.0
 | Handoff document and `AGENTS.md` link | Completed |
 | Netty 4.1 compatibility | Completed |
 | `ProxyService` API 23 compatibility | Completed |
-| `minSdk 23` and core library desugaring | Pending |
+| `minSdk 23` and core library desugaring | Completed |
 | GitHub Actions verification | Pending |
 | Manual Android 6.0 device/emulator smoke test | Not available; to be done by a device owner |
 
@@ -86,7 +86,6 @@ the app's minimum Android version from Android 8.0 (API 26) to Android 6.0
 
 ## Next Steps
 
-1. Implement `minSdk 23` and core library desugaring.
-2. Scan the diff, commit, and push the change.
-3. Check the GitHub Actions run for the final pushed commit and update this
+1. Scan the diff, commit, and push the change.
+2. Check the GitHub Actions run for the final pushed commit and update this
    document with the result.

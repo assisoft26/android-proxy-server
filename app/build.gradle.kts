@@ -61,6 +61,9 @@ android {
   }
 
   compileOptions {
+    // AI-assisted change (Android 6.0 compatibility): desugar Java 8+ APIs
+    // such as java.time so they run on Android 6.0 (API 23).
+    isCoreLibraryDesugaringEnabled = true
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
   }
@@ -73,6 +76,10 @@ configurations.configureEach {
 }
 
 dependencies {
+  // AI-assisted change (Android 6.0 compatibility): provide the desugared Java
+  // runtime classes used by the app and proxycore on Android 6.0 (API 23).
+  coreLibraryDesugaring(libs.desugar.jdk.libs)
+
   implementation(project(":proxycore"))
 
   implementation(libs.androidx.activity.compose)
