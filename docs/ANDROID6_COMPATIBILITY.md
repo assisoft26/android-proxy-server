@@ -60,6 +60,34 @@ the app's minimum Android version from Android 8.0 (API 26) to Android 6.0
    `com.android.tools:desugar_jdk_libs` in the app and proxycore modules.
 5. Update this document with implementation and verification status.
 
+## Implementation Summary
+
+- `gradle/libs.versions.toml`:
+  - `minSdk` lowered from `26` to `23`.
+  - Netty pinned to `4.1.142.Final` with a comment explaining that Netty 4.2
+    requires `LongAdder` (Android API 24+).
+  - Added `desugarJdkLibs = "2.1.5"` and the `desugar-jdk-libs` library alias
+    for `com.android.tools:desugar_jdk_libs`.
+- `app/build.gradle.kts` and `proxycore/build.gradle.kts`:
+  - Enabled `isCoreLibraryDesugaringEnabled = true` in `compileOptions`.
+  - Added `coreLibraryDesugaring(libs.desugar.jdk.libs)` so `java.time` and
+    `CompletableFuture` work on Android 6.0.
+- `proxycore/src/main/java/com/hect0x7/proxy/core/internal/ProxyRuntime.kt`:
+  - Replaced Netty 4.2 `MultiThreadIoEventLoopGroup` + `NioIoHandler` with
+    Netty 4.1 `NioEventLoopGroup`.
+  - Keep Netty on the 4.1.x line while Android 6.0 support is required; do not
+    upgrade to 4.2.x without replacing Netty or providing an Android-compatible
+    desugaring strategy for `LongAdder`.
+- `app/src/main/java/com/hect0x7/proxy/ProxyService.kt`:
+  - Guarded notification channel creation to Android 8.0+ (API 26).
+  - Replaced the platform notification builder with `NotificationCompat.Builder`.
+  - Replaced `stopForeground(STOP_FOREGROUND_REMOVE)` with
+    `ServiceCompat.stopForeground(...)`.
+  - Kept the `java.time` log timestamp because core library desugaring provides
+    it on API 23.
+- All AI-touched source/build sections carry English `AI-assisted change`
+  comments explaining their purpose.
+
 ## Status
 
 | Step | Status |
@@ -68,8 +96,8 @@ the app's minimum Android version from Android 8.0 (API 26) to Android 6.0
 | Netty 4.1 compatibility | Completed |
 | `ProxyService` API 23 compatibility | Completed |
 | `minSdk 23` and core library desugaring | Completed |
-| GitHub Actions verification | Pending |
-| Manual Android 6.0 device/emulator smoke test | Not available; to be done by a device owner |
+| GitHub Actions verification | Blocked: no workflow runs were created for this fork repository |
+| Manual Android 6.0 device/emulator smoke test | Pending; requires a device or emulator owner |
 
 ## Verification Notes
 
@@ -77,6 +105,10 @@ the app's minimum Android version from Android 8.0 (API 26) to Android 6.0
   in `.github/workflows/android-apk.yml` after pushing to `master`.
 - Before reporting success, wait for the GitHub Actions run for the latest
   commit on `master` to finish successfully.
+- As of the implementation push, the GitHub Actions API reported zero workflow
+  runs for this repository. The repository is a fork, so Actions may need to be
+  enabled in its GitHub settings (or started manually with `workflow_dispatch`)
+  before CI can verify the commit. No CI success has been observed yet.
 - Manual smoke test on an Android 6.0 device or emulator should cover:
   - Launching the app and granting no special permissions.
   - Starting HTTP and SOCKS5 listeners.
@@ -86,6 +118,11 @@ the app's minimum Android version from Android 8.0 (API 26) to Android 6.0
 
 ## Next Steps
 
-1. Scan the diff, commit, and push the change.
-2. Check the GitHub Actions run for the final pushed commit and update this
-   document with the result.
+1. Enable/start GitHub Actions for the repository if needed and wait for the
+   workflow run on the latest `master` commit to finish. Fix any build or test
+   failures and push follow-up commits.
+2. Run the manual Android 6.0 smoke test above and record the result in this
+   document.
+3. If future work upgrades Netty, keep Android 6.0 compatibility in mind:
+   Netty 4.2.x cannot replace 4.1.x while API 23 is supported without an
+   alternative for `java.util.concurrent.atomic.LongAdder`.
