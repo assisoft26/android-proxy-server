@@ -1,5 +1,5 @@
 # Android Proxy Server
-*For Android 6 and 7*
+*for Android 6 and 7*
 
 English | [简体中文](README.zh-CN.md)
 
@@ -99,4 +99,4 @@ The proxy core does not depend on Android `VpnService`.
 ## License
 
 Copyright 2026 hect0x7. Licensed under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).  
-Any commits in this fork are Copyright 2026 ASSIsoft and licensed under the Apache License 2.0.
+Any commits in this fork: Copyright 2026 ASSIsoft. Licensed under the Apache License 2.0.
