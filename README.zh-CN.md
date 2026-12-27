@@ -1,10 +1,21 @@
 # Android Proxy Server
+*面向 Android 6 和 7*
 
 [English](README.md) | 简体中文
 
 一个独立、极简、开源、无广告的 Android HTTP/SOCKS5 代理服务器。
 
 <img src="art/app-icon.png" width="160" alt="Android Proxy Server 图标">
+
+## 关于本分支
+
+本分支旨在让 Android Proxy Server 应用兼容 Android 6（Marshmallow，棉花糖）和 Android 7（Nougat，牛轧糖）。  
+原因是，我和你们中的一些人一样，手头还放着不少 Android 6 设备，这些设备可以重新利用为代理服务器（例如配合 VPN 应用使用）。  
+目前，原版应用所要求的 Android 8（Oreo，奥利奥）对我来说还是太新了…… ^^  
+因此，我创建了这个分支。  
+⚠️ **警告：** ⚠️ 本分支尚未针对代码质量和安全性进行审查。建议谨慎使用，并且无论如何你都要自行承担风险。  
+除了兼容较旧的系统之外，这个版本的 Android Proxy Server 应用相比原版没有任何优势。如果可能，请使用原版。  
+本仓库中的所有代码改动，以及任何从英文翻译的内容，均为 AI 生成（“vibecoded”）。
 
 ## 截图
 
@@ -87,4 +98,5 @@ git push origin v1.1.1
 
 ## 许可证
 
-Copyright 2026 hect0x7。项目采用 Apache License 2.0，参见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。
+Copyright 2026 hect0x7。项目采用 Apache License 2.0，参见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。  
+本分支中的任何提交均为 Copyright 2026 ASSIsoft，并采用 Apache License 2.0 许可。

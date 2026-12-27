@@ -88,6 +88,14 @@ the app's minimum Android version from Android 8.0 (API 26) to Android 6.0
 - All AI-touched source/build sections carry English `AI-assisted change`
   comments explaining their purpose.
 
+## Documentation Changes
+
+- The fork notice in `README.md` was proofread for spelling and grammar, and
+  the matching subtitle, "About This Fork" section, and license attribution
+  were added to `README.zh-CN.md`.
+- This is a documentation-only change and requires no version bump or release
+  tag per `AGENTS.md`.
+
 ## Status
 
 | Step | Status |
@@ -96,6 +104,7 @@ the app's minimum Android version from Android 8.0 (API 26) to Android 6.0
 | Netty 4.1 compatibility | Completed |
 | `ProxyService` API 23 compatibility | Completed |
 | `minSdk 23` and core library desugaring | Completed |
+| README fork notice proofread and translated to Chinese | Completed |
 | GitHub Actions verification | Blocked: no workflow runs were created for this fork repository |
 | Manual Android 6.0 device/emulator smoke test | Pending; requires a device or emulator owner |
 
