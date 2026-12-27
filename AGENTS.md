@@ -66,6 +66,10 @@ Perform a release only when the user explicitly requests one.
 10. Keep the Debug APK and dependency report in GitHub Actions Artifacts only; do not attach them to the GitHub Release.
 11. Verify the final Release page, tag, target commit, and APK attachment through GitHub or the GitHub API before reporting completion.
 
+## Current Work
+
+- Ongoing compatibility work and its handoff notes are tracked in [docs/ANDROID6_COMPATIBILITY.md](docs/ANDROID6_COMPATIBILITY.md). Update that document with every change so a fresh clone can continue without chat history.
+
 ## Git Safety
 
 - Use the repository's configured commit identity unless the user specifies one. For user-authored commits in this repository, use `hect0x7 <93357912+hect0x7@users.noreply.github.com>` when requested.
